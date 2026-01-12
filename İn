@@ -1,0 +1,76 @@
+local ScreenGui = Instance.new("ScreenGui")
+local WelcomeLabel = Instance.new("TextLabel")
+
+-- HOŞGELDİN YAZISI
+ScreenGui.Parent = game.CoreGui
+WelcomeLabel.Parent = ScreenGui
+WelcomeLabel.Size = UDim2.new(1, 0, 0, 100)
+WelcomeLabel.Position = UDim2.new(0, 0, 0.3, 0)
+WelcomeLabel.Text = "Hello Welcome to fashion!"
+WelcomeLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+WelcomeLabel.TextSize = 35
+WelcomeLabel.BackgroundTransparency = 1
+
+task.wait(2.5)
+WelcomeLabel:Destroy()
+
+-- BAN HAMMER OLUŞTURMA
+local player = game.Players.LocalPlayer
+local Tool = Instance.new("Tool")
+Tool.Name = "c3real Emo Hammer"
+Tool.RequiresHandle = true
+
+local Handle = Instance.new("Part")
+Handle.Name = "Handle"
+Handle.Size = Vector3.new(1, 4, 1)
+Handle.Parent = Tool
+Handle.BrickColor = BrickColor.new("Bright red")
+Handle.Material = Enum.Material.Neon
+
+local Head = Instance.new("Part")
+Head.Size = Vector3.new(3, 1.5, 1.5)
+Head.Parent = Tool
+Head.BrickColor = BrickColor.new("Really black")
+Head.Material = Enum.Material.Neon
+
+local Weld = Instance.new("WeldConstraint")
+Weld.Parent = Handle
+Weld.Part0 = Handle
+Weld.Part1 = Head
+Head.CFrame = Handle.CFrame * CFrame.new(0, 2, 0)
+
+Tool.Parent = player.Backpack
+
+-- ÖLDÜRME VE "EMO TEAM" YAZISI GÖNDERME
+local function OnTouch(hit)
+    local character = hit.Parent
+    local targetPlayer = game.Players:GetPlayerFromCharacter(character)
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    
+    if humanoid and character.Name ~= player.Name and humanoid.Health > 0 then
+        humanoid.Health = 0 -- Hedefi öldür
+        
+        -- EMO TEAM Yazısını Rakibin Ekranına Gönder (Local GUI)
+        if targetPlayer then
+            local pGui = targetPlayer:FindFirstChild("PlayerGui")
+            if pGui then
+                local eGui = Instance.new("ScreenGui", pGui)
+                local eLabel = Instance.new("TextLabel", eGui)
+                eLabel.Size = UDim2.new(1, 0, 1, 0)
+                eLabel.Text = "Emo Team"
+                eLabel.TextColor3 = Color3.new(1, 0, 0) -- Kırmızı
+                eLabel.TextSize = 100
+                eLabel.BackgroundTransparency = 1
+                eLabel.Font = Enum.Font.LuckiestGuy
+                
+                -- 3 Saniye sonra yazıyı sil
+                task.delay(3, function()
+                    eGui:Destroy()
+                end)
+            end
+        end
+    end
+end
+
+Handle.Touched:Connect(OnTouch)
+Head.Touched:Connect(OnTouch)
